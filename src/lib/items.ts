@@ -82,16 +82,11 @@ export async function getItems(): Promise<Item[]> {
 export const pathOf = (it: Item, lang: Lang) =>
   `${lang === 'tr' ? '' : '/' + lang}/${it.kind === 'yazi' ? 'yazi' : it.kind === 'foto' ? 'foto' : 'arsiv'}/${it.slug}/`;
 
-// İkişerli satırlarda sütun genişlikleri (12 sütunluk ızgara)
-export function spans(list: { hasImg: boolean }[]) {
-  const s: number[] = [];
-  for (let i = 0; i < list.length; i += 2) {
-    const a = list[i], b = list[i + 1];
-    if (!b) { s.push(a.hasImg ? 8 : 6); break; }
-    if (a.hasImg && !b.hasImg) s.push(7, 5);
-    else if (!a.hasImg && b.hasImg) s.push(5, 7);
-    else if (a.hasImg && b.hasImg) s.push((i / 2) % 2 ? 5 : 7, (i / 2) % 2 ? 7 : 5);
-    else s.push(6, 6);
-  }
-  return s;
+// Dağınık yerleşim: her içerik kendi satırında, 12 sütunluk ızgarada farklı konumlarda.
+// [başlangıç sütunu, genişlik]
+export const IMG_SLOTS = [[1, 7], [6, 7], [2, 6], [5, 8], [1, 6], [7, 6]];
+export const TXT_SLOTS = [[7, 5], [2, 5], [8, 5], [3, 5], [6, 5], [1, 5]];
+export function place(list: { hasImg: boolean }[]) {
+  let im = 0, tx = 0;
+  return list.map((it) => (it.hasImg ? IMG_SLOTS[im++ % IMG_SLOTS.length] : TXT_SLOTS[tx++ % TXT_SLOTS.length]));
 }

@@ -1,4 +1,7 @@
 ---
+import '@fontsource-variable/albert-sans';
+import '@fontsource-variable/newsreader/opsz.css';
+import '@fontsource-variable/newsreader/opsz-italic.css';
 import { T, base, type Lang } from '../lib/i18n';
 interface Props { lang: Lang; title?: string; description?: string; alt: Record<Lang, string>; filter?: string }
 const { lang, title, description, alt, filter = 'all' } = Astro.props;
@@ -22,9 +25,6 @@ const pageTitle = title ? `${title} — Daga Taşa` : 'Daga Taşa';
   <link rel="alternate" hreflang="sq" href={alt.sq} />
   <link rel="alternate" hreflang="en" href={alt.en} />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@200..600&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..400&display=swap" rel="stylesheet" />
 </head>
 <body>
   <a class="skip" href="#icerik">{lang === 'en' ? 'Skip to content' : lang === 'sq' ? 'Kalo te përmbajtja' : 'İçeriğe geç'}</a>
@@ -56,7 +56,7 @@ const pageTitle = title ? `${title} — Daga Taşa` : 'Daga Taşa';
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
   h1, h2, .tt, .n-title { overflow-wrap: break-word; hyphens: auto; }
-  body { margin: 0; background: #fff; color: var(--ink); font-family: 'Albert Sans', system-ui, sans-serif; font-weight: 300; }
+  body { margin: 0; background: #fff; color: var(--ink); font-family: 'Albert Sans Variable', 'Albert Sans', system-ui, sans-serif; font-weight: 300; }
   a { color: inherit; }
   a:focus-visible, button:focus-visible { outline: 2px solid #000; outline-offset: 3px; }
   img { max-width: 100%; }
