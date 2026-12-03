@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
 
-// Alan adı belli olunca "site" satırını güncelle (ör. https://dagatasa.com)
+// Alan adı belli olunca "site" satırını güncelle (ör. https://prizrenli.com)
 export default defineConfig({
-  site: 'https://dagatasa.com',
+  site: 'https://prizrenli.com',
   trailingSlash: 'always',
 });
