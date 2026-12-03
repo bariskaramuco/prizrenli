@@ -9,5 +9,5 @@ kareler:
   - /images/fotograflar/istanbul-kiraathane/istanbul-kiraathane3.jpg
   - /images/fotograflar/istanbul-kiraathane/istanbul-kiraathane4.jpg
 toplam: 5
-taslak: false
+taslak: true
 ---
