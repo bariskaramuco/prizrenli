@@ -1,0 +1,163 @@
+# Daga Taşa — yönetim paneli ayarları (Pages CMS)
+# Panel: https://app.pagescms.org  (GitHub hesabınla giriş yap, bu depoyu seç)
+
+media:
+  - name: gorseller
+    label: Görseller
+    input: public/images
+    output: /images
+    extensions: [jpg, jpeg, png, webp, gif]
+    rename: safe
+
+content:
+  - name: yazilar
+    label: Yazılar ve hikayeler
+    type: collection
+    path: src/content/yazilar
+    filename: '{primary}.md'
+    view:
+      fields: [baslik, tur, tarih, taslak]
+      primary: baslik
+      sort: [tarih, baslik]
+      search: [baslik]
+      default:
+        sort: tarih
+        order: desc
+    fields:
+      - name: baslik
+        label: Başlık
+        type: string
+        required: true
+      - name: tur
+        label: Tür
+        type: select
+        default: yazi
+        options:
+          values:
+            - { value: yazi, label: Yazı }
+            - { value: hikaye, label: Hikaye }
+      - name: tarih
+        label: Yayın tarihi
+        type: date
+        required: true
+        description: Ana sayfada en yeni tarihli içerik en üstte durur.
+      - name: siir
+        label: Satır satır yazı
+        type: boolean
+        default: false
+        description: Şiir gibi kısa satırlardan oluşan metinlerde aç; satırlar arasında boşluk azalır.
+      - name: ozet
+        label: Ana sayfa özeti
+        type: text
+        description: Boş bırakırsan metnin ilk cümleleri kullanılır.
+      - name: taslak
+        label: Taslak (yayınlama)
+        type: boolean
+        default: false
+      - name: body
+        label: Metin
+        type: rich-text
+
+  - name: fotograflar
+    label: Fotoğraf serileri
+    type: collection
+    path: src/content/fotograflar
+    filename: '{primary}.md'
+    view:
+      fields: [baslik, tarih, taslak]
+      primary: baslik
+      sort: [tarih, baslik]
+      default:
+        sort: tarih
+        order: desc
+    fields:
+      - name: baslik
+        label: Başlık (Türkçe)
+        type: string
+        required: true
+      - name: baslik_sq
+        label: Başlık (Arnavutça)
+        type: string
+        description: Boş bırakırsan Türkçe başlık kullanılır.
+      - name: baslik_en
+        label: Başlık (İngilizce)
+        type: string
+        description: Boş bırakırsan Türkçe başlık kullanılır.
+      - name: tarih
+        label: Yayın tarihi
+        type: date
+        required: true
+      - name: kareler
+        label: Fotoğraflar
+        type: image
+        required: true
+        description: İlk fotoğraf ana sayfada kapak olarak görünür. Sürükleyerek sırayı değiştirebilirsin.
+        options:
+          multiple: true
+          unique: true
+          path: public/images/fotograflar
+      - name: toplam
+        label: Serideki toplam fotoğraf sayısı
+        type: number
+        description: Sitede seriden bir seçki gösteriyorsan serinin tamamındaki kare sayısını yaz. Boş bırakılabilir.
+      - name: taslak
+        label: Taslak (yayınlama)
+        type: boolean
+        default: false
+      - name: body
+        label: Açıklama (isteğe bağlı)
+        type: rich-text
+
+  - name: arsiv
+    label: Arşiv
+    type: collection
+    path: src/content/arsiv
+    filename: '{primary}.md'
+    view:
+      fields: [baslik, donem, tarih, taslak]
+      primary: baslik
+      sort: [tarih, baslik]
+      default:
+        sort: tarih
+        order: desc
+    fields:
+      - name: baslik
+        label: Başlık (Türkçe)
+        type: string
+        required: true
+      - name: baslik_sq
+        label: Başlık (Arnavutça)
+        type: string
+      - name: baslik_en
+        label: Başlık (İngilizce)
+        type: string
+      - name: tarih
+        label: Yayın tarihi
+        type: date
+        required: true
+      - name: donem
+        label: Dönem
+        type: string
+        description: Görüntünün çekildiği yıl ya da dönem, ör. 1970'ler
+      - name: yer
+        label: Yer
+        type: string
+      - name: kaynak
+        label: Kaynak
+        type: string
+        description: Görüntü nereden geldi? Aile albümü, gazete, kurum arşivi…
+      - name: kareler
+        label: Görüntüler
+        type: image
+        required: true
+        options:
+          multiple: true
+          unique: true
+          path: public/images/arsiv
+      - name: taslak
+        label: Taslak (yayınlama)
+        type: boolean
+        default: false
+      - name: body
+        label: Açıklama (isteğe bağlı)
+        type: rich-text

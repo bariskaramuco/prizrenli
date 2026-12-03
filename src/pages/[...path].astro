@@ -1,0 +1,16 @@
+---
+import Reading from '../components/Reading.astro';
+import { getItems, pathOf } from '../lib/items';
+import { LANGS } from '../lib/i18n';
+export async function getStaticPaths() {
+  const items = await getItems();
+  return LANGS.flatMap((lang) =>
+    items.map((item, i) => ({
+      params: { path: pathOf(item, lang).replace(/^\/|\/$/g, '') },
+      props: { lang, item, next: items[(i + 1) % items.length] },
+    })),
+  );
+}
+const { lang, item, next } = Astro.props;
+---
+<Reading lang={lang} item={item} next={next} />
