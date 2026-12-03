@@ -54,8 +54,9 @@ const alt = { tr: '/', sq: '/sq/', en: '/en/' };
   .ex { display: block; margin-top: 20px; max-width: 36ch; white-space: pre-line; font-family: 'Newsreader', Georgia, serif; font-weight: 350; font-size: 20px; line-height: 1.6; color: #2A2C2E; }
   .more { display: block; margin-top: 20px; font-size: 15px; font-weight: 400; text-decoration: underline; text-underline-offset: 5px; }
   @media (max-width: 760px) {
-    .grid { gap: 72px; }
+    .grid { grid-template-columns: minmax(0, 1fr); gap: 72px 0; }
     .tile { grid-column: 1 / -1 !important; }
+    .ex { max-width: none; font-size: 19px; }
     .tile .ph, .tile[data-span] .ph { height: auto; aspect-ratio: 4 / 3; }
   }
 </style>
